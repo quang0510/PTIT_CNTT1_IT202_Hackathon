@@ -1,6 +1,8 @@
 create database hackathon_de3;
 use hackathon_de3;
 
+-- DE 003
+
 -- PHẦN 1 : Tạo CSDL và các bảng:
 
 create table Patient (
@@ -126,8 +128,8 @@ group by p.patient_id
 having COUNT(*) >= 2;
 
 --  Lấy thông tin các lịch hẹn gồm: (appointment_id, appointment_date, doctor_id) có appointment_date muộn hơn ngày hẹn trung bình của tất cả các lịch hẹn trong bảng Appointment.
-select appointment_id , appointment_date , doctor_id , appointment_date from Appointment
-where appointment_date > (select avg(count(appointment_date)) from Appointment));
+select appointment_id, appointment_date, doctor_id from Appointment
+where appointment_date > (select avg(appointment_date) from Appointment);
 
 --   Hiển thị patient_full_name và patient_phone của những bệnh nhân đã từng khám tại khoa có department_name là “Khoa nội”.
 select distinct p.patient_full_name, p.patient_phone from Patient p
