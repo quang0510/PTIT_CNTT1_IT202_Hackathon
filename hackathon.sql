@@ -1,5 +1,5 @@
-create database hackathon;
-use hackathon;
+create database hackathon_de3;
+use hackathon_de3;
 
 -- PHẦN 1 : Tạo CSDL và các bảng:
 
